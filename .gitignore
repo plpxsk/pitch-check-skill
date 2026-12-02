@@ -1,0 +1,10 @@
+dist/
+*.skill
+.DS_Store
+__pycache__/
+*.pyc
+pitch-check-work/
+tests/consistency/samples/*
+!tests/consistency/samples/.gitkeep
+.promptfoo/
+evals/**/results/

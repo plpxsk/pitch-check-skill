@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pitch Check scorer output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pitch_id",
+    "is_stock_pitch",
+    "readability",
+    "direction",
+    "pitch_date",
+    "disclosure",
+    "exhibits_unread",
+    "stated_market_cap",
+    "author_timeline",
+    "scores",
+    "top_gaps"
+  ],
+  "properties": {
+    "pitch_id": {
+      "type": "string"
+    },
+    "is_stock_pitch": {
+      "type": "boolean",
+      "description": "false only if the submission is not an investment pitch for a stock."
+    },
+    "readability": {
+      "enum": [
+        "good",
+        "partial",
+        "unreadable"
+      ]
+    },
+    "direction": {
+      "enum": [
+        "long",
+        "short",
+        "unclear"
+      ],
+      "description": "long: expects the stock to rise. short: a short-selling pitch. unclear: not stated or not a stock pitch."
+    },
+    "pitch_date": {
+      "type": "string",
+      "description": "Publication date the pitch itself states, as YYYY-MM-DD (YYYY-MM-01 if only month and year). Empty if not stated. Never inferred."
+    },
+    "disclosure": {
+      "type": "string",
+      "description": "What the pitch explicitly states about its author, affiliation, positions, conflicts, or sponsorship/payment, copied or closely paraphrased. Empty if nothing is stated. No inference."
+    },
+    "exhibits_unread": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Labels of charts, tables, or exhibits the pitch refers to that you could not see or read. Empty if none."
+    },
+    "stated_market_cap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stated",
+        "text",
+        "currency",
+        "amount_millions",
+        "locator"
+      ],
+      "properties": {
+        "stated": {
+          "type": "boolean",
+          "description": "true only if the pitch itself states a market capitalization."
+        },
+        "text": {
+          "type": "string",
+          "description": "Exact wording from the pitch, or empty string if not stated."
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO code such as USD, or empty string if not stated."
+        },
+        "amount_millions": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Stated value in millions of the stated currency, or null. No currency conversion."
+        },
+        "locator": {
+          "type": "string"
+        }
+      }
+    },
+    "author_timeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "horizon",
+        "target_return",
+        "milestones",
+        "locators"
+      ],
+      "description": "The author's own stated timeline, copied from the pitch. Extraction only; it does not affect any score. Empty strings and lists when not stated.",
+      "properties": {
+        "horizon": {
+          "type": "string",
+          "description": "Author's realization horizon in their words, e.g. '2028-2030' or '3 years'. Empty if not stated."
+        },
+        "target_return": {
+          "type": "string",
+          "description": "Author's target return or price, e.g. '2.5x' or '$14/share'. Empty if not stated."
+        },
+        "milestones": {
+          "type": "array",
+          "maxItems": 3,
+          "description": "Up to 3 dated or sequenced developments the author expects, most decision-relevant first.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "when",
+              "what"
+            ],
+            "properties": {
+              "when": {
+                "type": "string"
+              },
+              "what": {
+                "type": "string",
+                "description": "Under 12 words."
+              }
+            }
+          }
+        },
+        "locators": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "variant_view",
+        "evidence",
+        "return_math",
+        "path_to_return",
+        "counterargument",
+        "downside",
+        "small_cap_risks"
+      ],
+      "properties": {
+        "variant_view": {
+          "$ref": "#/$defs/dimension"
+        },
+        "evidence": {
+          "$ref": "#/$defs/dimension"
+        },
+        "return_math": {
+          "$ref": "#/$defs/dimension"
+        },
+        "path_to_return": {
+          "$ref": "#/$defs/dimension"
+        },
+        "counterargument": {
+          "$ref": "#/$defs/dimension"
+        },
+        "downside": {
+          "$ref": "#/$defs/dimension"
+        },
+        "small_cap_risks": {
+          "$ref": "#/$defs/dimension"
+        }
+      }
+    },
+    "top_gaps": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/gap"
+      }
+    }
+  },
+  "$defs": {
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "short_reason",
+        "rationale",
+        "citations",
+        "missing_link"
+      ],
+      "properties": {
+        "score": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 3,
+          "description": "Level: 0 Missing, 1 Mentioned, 2 Partial, 3 Complete. null only if the whole submission is not checked."
+        },
+        "short_reason": {
+          "type": "string",
+          "description": "4 to 10 words for the compact report. 'Missing' for level 0."
+        },
+        "rationale": {
+          "type": "string",
+          "description": "One or two sentences. Level 0 says 'Missing: not in the pitch.'"
+        },
+        "citations": {
+          "type": "array",
+          "description": "Short verbatim excerpts with locators, most decision-relevant first. Required above Missing; empty for Missing.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source",
+              "locator",
+              "excerpt"
+            ],
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "locator": {
+                "type": "string"
+              },
+              "excerpt": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "missing_link": {
+          "type": "string",
+          "description": "What specifically is missing, for any level below Complete. Empty for Complete."
+        }
+      }
+    },
+    "gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "gap",
+        "analyst_question"
+      ],
+      "properties": {
+        "dimension": {
+          "enum": [
+            "variant_view",
+            "evidence",
+            "return_math",
+            "path_to_return",
+            "counterargument",
+            "downside",
+            "small_cap_risks"
+          ]
+        },
+        "gap": {
+          "type": "string"
+        },
+        "analyst_question": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

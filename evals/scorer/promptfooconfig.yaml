@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: Pitch Check — isolated scorer completeness and evidence regressions
+prompts:
+  - file://prompts/scorer.cjs
+providers:
+  - id: anthropic:messages:claude-sonnet-4-6
+    config:
+      temperature: 0
+      max_tokens: 6000
+  - id: openai:chat:gpt-4.1
+    config:
+      temperature: 0
+      max_tokens: 6000
+defaultTest:
+  assert:
+    - type: python
+      value: file://assertions.py
+      metric: scorer_contract_and_expectations
+tests: file://tests/cases.json

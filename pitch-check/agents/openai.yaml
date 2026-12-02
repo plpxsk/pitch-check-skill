@@ -1,0 +1,4 @@
+interface:
+  display_name: "Investment Pitch Check"
+  short_description: "Checks investment pitches for completeness"
+  default_prompt: "Check these investment pitches with Pitch Check and show me where each is complete and where it has gaps."
