@@ -28,7 +28,7 @@ Levels: Missing, Mentioned, Partial, Complete. See [`rubric.md`](pitch-check/ref
 
 ## Install
 
-**Claude / ChatGPT:** drag and drop the `pitch-check.skill` file into a chat and ask it to install the skill.
+**Claude / ChatGPT:** drag and drop the [`pitch-check.skill`](https://github.com/plpxsk/pitch-check-skill/releases/latest/download/pitch-check.skill) file into a chat and ask it to install the skill.
 
 You can also add it from Plugins (and/or Skills) in the sidebar. This may be better for updates.
 
